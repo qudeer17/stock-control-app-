@@ -76,4 +76,10 @@ async function startScan(){showTab('move');$('scannerModal').classList.remove('h
 function stopScan(){if(scanTimer)clearTimeout(scanTimer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 window.addEventListener('online',()=>{updateStatus();if((JSON.parse(localStorage.getItem('qrstocksettings')||'{}')).url)syncNow()});window.addEventListener('offline',updateStatus);
 init();
-</script></body></html>
+/script>
+<script>
+const c=new URLSearchParams(location.search).get('code');
+if(c)document.getElementById('mCode').value=c.toUpperCase();
+</script>
+</body>
+</html>
